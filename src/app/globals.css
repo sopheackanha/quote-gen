@@ -3,7 +3,52 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --color-pastel-pink: #f7cacb;
+  --color-peach-beige: #e5b59c;
+  --color-steel-blue: #bacddc;
+  --color-light-taupe: #d4cbc3;
+  --color-warm-taupe: #c0aea4;
+  --font-poppins: 'Poppins', sans-serif;
 }
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% {background-position: 0% 50%;}
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0;}
+  10% { opacity: 1; }
+  90% {opacity: 1;}
+  100% {transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.bg-custom-gradient {
+  background: linear-gradient(-45deg, var(--color-pastel-pink), var(--color-pastel-pink), var(--color-peach-beige), var(--color-pastel-pink), var(--color-steel-blue), var(--color-pastel-pink));
+  background-size: 400% 400%;
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, var(--color-warm-taupe), var(--color-steel-blue), var(--color-warm-taupe), var(--color-light-taupe));
+  background-size: 300% 300%;
+}
+
+.animate-gradient-shift { animation: gradientShift 15s ease infinite; }
+.animate-float { animation: float 20s infinite linear; }
+/* .animate-container-float { animation: containerFloat 6s ease-in-out infinite; } */
+.animate-gradient-move { animation: gradientMove 3s ease infinite; }
+.shape-1 { left: 10%; animation-delay: 0s; }
+.shape-2 { left: 20%; animation-delay: 2s; }
+.shape-3 { left: 70%; animation-delay: 4s; }
+.shape-4 { left: 80%; animation-delay: 6s; }
+.shape-5 { left: 50%; animation-delay: 8s; }
 
 @theme inline {
   --color-background: var(--background);
@@ -22,5 +67,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins);
 }
